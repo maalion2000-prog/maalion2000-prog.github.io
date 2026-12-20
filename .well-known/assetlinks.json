@@ -2,9 +2,9 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "ここにパッケージ名（例: com.example.journal）",
+    "package_name": "io.github.maalion2000prog.journal",
     "sha256_cert_fingerprints": [
-      "ここにPWABuilderまたはPlay Consoleに表示されるSHA-256指紋"
+      "E7:E4:B0:AF:9C:66:0D:AD:66:E6:22:F6:71:82:D0:10:D2:6C:5E:1A:93:85:FC:C6:24:C4:DA:63:93:DD:21:DC"
     ]
   }
 }]
