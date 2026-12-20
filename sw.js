@@ -1,5 +1,5 @@
 // アプリを更新したら、この番号を1つ上げてください（例: v1 → v2）
-const VERSION = 'journal-v6';
+const VERSION = 'journal-v7';
 // フォント（fonts/*.woff2）は版をまたいで使い回す。ファイルの中身を変えたら番号を上げる
 const FONTS = 'journal-fonts-v1';
 const CORE = ['./', 'index.html', 'ads.js', 'privacy.html', 'manifest.webmanifest', 'fonts/fonts.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
