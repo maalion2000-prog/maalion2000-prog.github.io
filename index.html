@@ -63,7 +63,8 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
 .tile.noimg b{background:none;font-size:17px;padding:14px}
 .tile.add{border:2px dashed var(--hi);background:transparent;justify-content:center;align-items:center;color:var(--tint);font-size:15px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.quick button{background:#fff;color:var(--plum);font-weight:700;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
+.quick button{background:#fff;color:var(--plum);font-weight:700;font-size:clamp(13px,3.5vw,16px);min-height:52px;padding:6px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px}
+.quick button span{white-space:nowrap}
 .quick button small{background:var(--acc);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:20px}
 </style>
 <header class="top">
@@ -89,8 +90,8 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
     <div class="vh"><h2>ビジョンボード</h2><span>タップで編集・写真を追加</span></div>
     <div class="vision" id="vision"></div>
     <div class="quick">
-      <button id="openGoals">人生の目標 <small id="gCount">0</small></button>
-      <button id="openBucket">やりたいことリスト <small id="bCount">0</small></button>
+      <button id="openGoals"><span>人生の目標</span><small id="gCount">0</small></button>
+      <button id="openBucket"><span>やりたいことリスト</span><small id="bCount">0</small></button>
     </div>
   </div>
 </header>
