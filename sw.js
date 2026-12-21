@@ -1,5 +1,5 @@
 // アプリを更新したら、この番号を1つ上げてください（例: v1 → v2）
-const VERSION = 'journal-v10';
+const VERSION = 'journal-v11';
 // フォント（fonts/*.woff2）は版をまたいで使い回す。ファイルの中身を変えたら番号を上げる
 const FONTS = 'journal-fonts-v1';
 const CORE = ['./', 'index.html', 'ads.js', 'privacy.html', 'manifest.webmanifest', 'fonts/fonts.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
@@ -17,9 +17,17 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // ページ本体：ネット優先（新しい版をすぐ反映）、つながらない時は保存済みの版
+  // 控えを差し替えるのはアプリ本体（/ か /index.html）が正しく返った時だけ。
+  // プライバシーポリシーやエラーページを本体の控えにしない
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put('index.html', c)); return r; })
-      .catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+    const isApp = /\/(index\.html)?$/.test(url.pathname);
+    e.respondWith(fetch(req).then(r => {
+      if (isApp && r.ok && r.type === 'basic') {
+        const a = r.clone(), b = r.clone();
+        caches.open(VERSION).then(x => Promise.all([x.put('index.html', a), x.put('./', b)]));
+      }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: isApp }).then(r => r || caches.match('index.html'))));
     return;
   }
   // それ以外（アイコン・フォントなど）：保存済み優先、なければ取得して保存
