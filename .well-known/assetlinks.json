@@ -4,7 +4,8 @@
     "namespace": "android_app",
     "package_name": "io.github.maalion2000prog.journal",
     "sha256_cert_fingerprints": [
-      "E7:E4:B0:AF:9C:66:0D:AD:66:E6:22:F6:71:82:D0:10:D2:6C:5E:1A:93:85:FC:C6:24:C4:DA:63:93:DD:21:DC"
+      "E7:E4:B0:AF:9C:66:0D:AD:66:E6:22:F6:71:82:D0:10:D2:6C:5E:1A:93:85:FC:C6:24:C4:DA:63:93:DD:21:DC",
+      "3B:D6:73:E8:46:86:5A:AE:12:F2:1A:86:B0:04:10:6C:49:A5:7F:B3:7D:DB:99:1F:22:B9:1E:B5:CF:09:E8:59"
     ]
   }
 }]
