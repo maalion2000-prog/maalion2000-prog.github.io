@@ -1,5 +1,5 @@
 // アプリを更新したら、この番号を1つ上げてください（例: v1 → v2）
-const VERSION = 'journal-v11';
+const VERSION = 'journal-v12';
 // フォント（fonts/*.woff2）は版をまたいで使い回す。ファイルの中身を変えたら番号を上げる
 const FONTS = 'journal-fonts-v1';
 const CORE = ['./', 'index.html', 'ads.js', 'privacy.html', 'manifest.webmanifest', 'fonts/fonts.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
@@ -20,7 +20,8 @@ self.addEventListener('fetch', e => {
   // 控えを差し替えるのはアプリ本体（/ か /index.html）が正しく返った時だけ。
   // プライバシーポリシーやエラーページを本体の控えにしない
   if (req.mode === 'navigate') {
-    const isApp = /\/(index\.html)?$/.test(url.pathname);
+    const root = new URL(self.registration.scope).pathname;
+    const isApp = url.pathname === root || url.pathname === root + 'index.html';
     e.respondWith(fetch(req).then(r => {
       if (isApp && r.ok && r.type === 'basic') {
         const a = r.clone(), b = r.clone();
