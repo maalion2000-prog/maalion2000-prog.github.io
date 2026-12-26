@@ -17,6 +17,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.15;margin:0}
 button,input,textarea{font:inherit;color:inherit}
+body{word-break:auto-phrase;text-wrap:pretty}
+input,textarea,.past p,.past li,.rd p,.rd li{word-break:normal;text-wrap:wrap}
+.past p.empty{word-break:auto-phrase;text-wrap:pretty}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:none}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 ::placeholder{color:var(--mute);opacity:1}
@@ -84,6 +87,7 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin-top:14px}
 .quick button{background:#fff;color:var(--plum);font-weight:700;font-size:clamp(13px,3.5vw,16px);min-height:52px;padding:6px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px}
 .quick button span{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:480px){.quick button{flex-direction:column;flex-wrap:nowrap}}
 .quick button small{background:var(--acc);color:var(--onacc,#fff);border-radius:99px;padding:0 8px;font-size:12px;line-height:20px}
 </style>
 <header class="top">
