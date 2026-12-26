@@ -213,20 +213,6 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
 .past ol{margin:0;padding-inline-start:1.3em}
 .empty{color:var(--mute);font-size:14px;padding:18px 0}
 </style>
-<div class="ov" id="lookOv" hidden>
- <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lookT">
-  <div class="sh"><h2 id="lookT">あの日の自分</h2><button class="x" id="lookX">閉じる</button></div>
-  <div class="sb">
-  <p class="sub" id="lookSub"></p>
-  <div class="tabs" role="tablist" aria-label="いつの自分を見るか" id="tabs">
-    <button role="tab" aria-controls="past" data-m="1" aria-selected="true">1ヶ月前</button>
-    <button role="tab" aria-controls="past" tabindex="-1" data-m="6" aria-selected="false">半年前</button>
-    <button role="tab" aria-controls="past" tabindex="-1" data-m="12" aria-selected="false">1年前</button>
-  </div>
-  <div class="past" id="past" role="tabpanel" aria-label="あの日の記録"></div>
-  </div>
- </div>
-</div>
 
 <style>
 .write{display:grid;gap:18px}
@@ -282,6 +268,21 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
 
   </div>
 </main>
+<!-- 裏側を操作できなくする（inert）main の中に置くと、この画面自身も押せなくなるので外に置く -->
+<div class="ov" id="lookOv" hidden>
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lookT">
+  <div class="sh"><h2 id="lookT">あの日の自分</h2><button class="x" id="lookX">閉じる</button></div>
+  <div class="sb">
+  <p class="sub" id="lookSub"></p>
+  <div class="tabs" role="tablist" aria-label="いつの自分を見るか" id="tabs">
+    <button role="tab" aria-controls="past" data-m="1" aria-selected="true">1ヶ月前</button>
+    <button role="tab" aria-controls="past" tabindex="-1" data-m="6" aria-selected="false">半年前</button>
+    <button role="tab" aria-controls="past" tabindex="-1" data-m="12" aria-selected="false">1年前</button>
+  </div>
+  <div class="past" id="past" role="tabpanel" aria-label="あの日の記録"></div>
+  </div>
+ </div>
+</div>
 
 <aside class="adbox" id="adbox" hidden aria-label="広告">
   <p class="adlabel">広告</p>
