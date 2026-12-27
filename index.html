@@ -122,58 +122,86 @@ try{JT.apply(JSON.parse(localStorage.getItem('journal-theme')||'null'))}catch(e)
 </header>
 
 <style>
-.fgrid{display:grid;gap:14px}
-.card{background:var(--soft);border-radius:20px;padding:16px 10px}
-.card .chips div{background:var(--bg)}
-.card .ch button{background:var(--bg)}
-.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-family:"Zen Maru Gothic";color:var(--acct)}
-.big b{font-size:60px;line-height:1}
-.big span{font-size:20px;font-weight:700}
-.msg{font-weight:700;margin:6px 0 12px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:var(--mute)}
-.week i{display:block;margin:4px auto 0;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line)}
-.week i.on{border:0;background:var(--acc)}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.chips div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mute)}
-.chips b{display:block;font-size:22px;color:var(--ink);font-family:"Zen Maru Gothic"}
+.fgrid{display:grid;gap:14px;align-content:start}
+.fgrid h3{font-size:18px}
+.fgrid .pri,.fgrid .sec{min-height:52px;width:100%;font-size:17px;font-weight:700;padding:8px 16px}
+.lk{color:var(--hit);font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0 4px;margin-inline:-4px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line);padding:5px 0}
+.nums div{text-align:center;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums div+div{border-inline-start:1px solid var(--line)}
+.nums dt{font-size:14px;line-height:20px;color:var(--mute)}
+.nums[hidden]{display:none}
+.nums dd{height:32px;margin:0;font:700 22px/32px "Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.nums dd small{font-size:14px;font-weight:700;margin-inline-start:1px}
+.nums dd.w{font-size:16px}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ch h3{font-size:18px;text-align:center;flex:1}
-.ch button{background:var(--soft);font-size:18px;padding:0 14px;min-width:44px}
-.mc{text-align:center;font-size:14px;color:var(--mute);margin:4px 0 6px}
-.mc b{color:var(--acct);font-size:18px}
-.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
-.cg .w{font-size:12px;color:var(--mute);padding:2px 0}
-.cg button{min-height:0;padding:0;width:100%;aspect-ratio:1;max-width:44px;margin:auto;border-radius:50%;font-size:14px}
-.cg .l1,.leg .l1{background:color-mix(in srgb,var(--acc) 20%,var(--bg))}
-.cg .l2,.leg .l2{background:color-mix(in srgb,var(--acc) 48%,var(--bg))}
-.cg .l3{background:var(--acc);color:var(--onacc,#fff);font-weight:700}
-.cg .td{box-shadow:inset 0 0 0 2px light-dark(var(--plum),var(--tint))}
-.cg .sel{outline:2px solid var(--ink);outline-offset:1px}
-.cg .fut{opacity:.35}
-.leg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--mute);margin-top:10px}
-.leg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.ch h3{text-align:center;flex:1}
+.ch button{background:var(--soft);font-size:20px;padding:0 14px;min-width:44px}
+.ch button:disabled{background:none;color:var(--mute);cursor:default}
+.ch div{flex:1;text-align:center}
+.mc{color:var(--mute);margin:0;line-height:24px}
+.ch h3{line-height:24px}
+.mc b{color:var(--acct)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;text-align:center}
+.cg[hidden]{display:none}
+.cg .w{font-size:14px;line-height:22px;color:var(--mute)}
+.cg button{position:relative;isolation:isolate;min-height:44px;width:100%;padding:0;font-size:16px;border-radius:12px}
+.cg button::before,.leg i{content:"";box-sizing:border-box;border-radius:50%;border:2px solid transparent}
+.cg button::before{position:absolute;z-index:-1;width:38px;height:38px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fgrid{--ink2:color-mix(in srgb,var(--acc) 42%,var(--bg))}
+.cg .l1::before,.leg .l1{border-color:var(--acct);background:linear-gradient(to top,var(--ink2) 32%,transparent 32%)}
+.cg .l2::before,.leg .l2{border-color:var(--acct);background:linear-gradient(to top,var(--ink2) 66%,transparent 66%)}
+.cg .l3::before,.leg .l3{border-color:var(--acct);background:var(--acc)}
+.cg .l3{color:var(--onacc,#fff);font-weight:700}
+.cg .td{font-weight:700}
+.cg .td::before{outline:2px solid var(--ink);outline-offset:1px}
+.cg .sel:not(.td)::before{outline:2px dashed var(--ink);outline-offset:1px}
+.cg .fut:disabled{color:var(--mute);cursor:default}
+.leg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 11px;font-size:14px;line-height:22px;color:var(--mute);margin:6px 0 4px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:18px;height:18px;display:inline-block}
+.leg .n{border-color:var(--ink)}
+.lt{color:var(--mute);margin:6px 0 0;text-align:center}
+.fgrid button:focus-visible{outline:3px solid var(--acct);outline-offset:2px}
+.sm{margin:0;font:700 20px/1.5 "Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.bf{margin:4px 0 0;color:var(--mute)}
+.way{list-style:none;position:relative;margin:6px -16px 0;padding:0;overflow:hidden}
+.way svg.rd0{position:absolute;inset:0;width:100%;height:100%}
+.way .rd1{vector-effect:non-scaling-stroke;fill:none;stroke:light-dark(var(--tint),var(--plum2));stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.way li{position:absolute;width:56px;height:76px;transform:translate(-50%,-25px)}
+.way small{font-size:14px;line-height:18px}
+.way button{width:100%;height:100%;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:16px;line-height:24px;white-space:nowrap;color:var(--mute)}
+.way button svg{width:50px;height:50px;flex:none;overflow:visible}
+.way .ft{fill:light-dark(var(--plum),var(--tint))}
+.way .now .ft{fill:light-dark(var(--plum),#fff)}
+.way .now button{color:var(--ink);font-weight:700}
+.way .now circle{fill:var(--acc);stroke:var(--bg);stroke-width:3}
+.way .now.on .ft{fill:var(--onacc,#fff)}
+.way .now.yet circle{fill:var(--bg);stroke:var(--acct);stroke-width:3;stroke-dasharray:5 4}
+.way .now.yet .ft{fill:none;stroke:var(--acct);stroke-width:1.8}
+.wayb .go{margin-top:8px}
+.tn{margin:0;font:700 20px/1.2 "Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.tot .nums{grid-template-columns:1.5fr 1fr 1fr 1fr}
+.tot .nums div:first-child dd{font-size:36px;line-height:30px;color:var(--acct)}
+.tot .nums div:first-child dd small{font-size:16px}
 </style>
 <div class="ov" id="footOv" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="footT">
     <div class="sh"><h2 id="footT">足跡</h2><button class="x" id="footX">閉じる</button></div>
     <div class="sb fgrid">
-      <div class="card">
-        <div class="big"><b id="sN">0</b><span>日連続</span></div>
-        <p class="msg" id="sMsg"></p>
-        <div class="week" id="week"></div>
-        <div class="chips">
-          <div><b id="sBest">0</b>最長連続</div>
-          <div><b id="sMonth">0</b>今月</div>
-          <div><b id="sTotal">0</b>累計</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="ch"><button id="cPrev" aria-label="前の月">‹</button><h3 id="cTitle"></h3><button id="cNext" aria-label="次の月">›</button></div>
-        <p class="mc" id="cCount"></p>
+      <section class="wayb">
+        <p class="sm" id="sMsg"></p>
+        <p class="bf" id="bf" hidden></p>
+        <ol class="way" id="way"></ol>
+        <div class="go" id="go"></div>
+      </section>
+      <section class="tot"><p class="tn" id="tn">1日書くと、足跡が1つ残ります。</p><dl class="nums" id="nums" aria-label="記録の数"></dl></section>
+      <section aria-labelledby="cTitle">
+        <div class="ch"><button id="cPrev" aria-label="前の月">‹</button><div><h3 id="cTitle"></h3><p class="mc" id="cCount"></p></div><button id="cNext" aria-label="次の月">›</button></div>
+        <div class="leg"><span>書いた項目</span><span><i class="l1"></i>1〜2</span><span><i class="l2"></i>3</span><span><i class="l3"></i>4</span><span><i class="n"></i>今日</span></div>
         <div class="cg" id="cal"></div>
-        <div class="leg">少なめ<i class="l1"></i><i class="l2"></i><i style="background:var(--acc)"></i>全項目</div>
-        <p class="leg" style="margin:4px 0 0">評価する項目：今日の目標・感謝・改善点・日々の記録（ヒラメキは含めません）</p>
-      </div>
+        <p class="lt">数えるのは、目標・感謝・改善点・日々の記録です。ヒラメキは含めません。</p>
+      </section>
     </div>
   </div>
 </div>
@@ -1105,35 +1133,71 @@ const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const wr=d=>hasFoot(store[eid(d)]);
 const lvl=e=>e?inf(e).lv:0;
 const lvl0=e=>{if(!foot0(e))return 0;const n=['g','goal','kai','note'].filter(b=>txt(e,b).length).length;return n>=4?3:n===3?2:1};
+function footData(){
+  const t=today(),tk=dk(t),done=wr(t);
+  let d=done?t:addD(t,-1),n=0;while(wr(d)){n++;d=addD(d,-1)}
+  const keys=Object.keys(store).filter(k=>k.startsWith('e-')&&k.slice(2)<=tk&&hasFoot(store[k])).map(k=>k.slice(2)).sort();
+  let best=0,run=0,prev=null;
+  keys.forEach(k=>{const x=parse(k);run=prev&&dk(addD(prev,1))===k?run+1:1;best=Math.max(best,run);prev=x});
+  return{t,tk,done,n,keys,best,mon:keys.filter(k=>k.startsWith(tk.slice(0,7))).length};
+}
+const md=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+const ymd=(d,t)=>(d.getFullYear()===t.getFullYear()?'':d.getFullYear()+'年')+md(d);
+const writeBtn='<button class="pri" data-w="1">今日のページを書く</button>';
+function cell(x,t,wd){const L=lvl(store[eid(x)]),td=dk(x)===dk(t),c=[L?'l'+L:'',td?'td':'',dk(x)===curK?'sel':'',x>t?'fut':''].join(' ');
+  return`<button class="${c}" data-d="${dk(x)}"${x>t&&!L?' disabled':''}${td?' aria-current="date"':''} aria-label="${md(x)}${td?' 今日':''}${L?' 記録あり '+['','1〜2項目','3項目','4項目'][L]:''}">${wd?`<small>${WD[x.getDay()]}</small>`:''}${x.getDate()}</button>`}
+function nums(f,total){
+  $('#nums').hidden=!f.keys.length;
+  const c=(k,v)=>`<div><dt>${k}</dt><dd>${v}<small>日</small></dd></div>`;
+  $('#nums').innerHTML=(total?c('累計',f.keys.length):'')+c('今月',f.mon)+(f.n?c('連続',f.n):'<div><dt>連続</dt><dd class="w">今日から</dd></div>')+c('最長連続',f.best);
+}
+function renderCal(t){
+  const y=calM.getFullYear(),m=calM.getMonth(),days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
+  $('#cTitle').textContent=`${y}年${m+1}月`;
+  const cnt=[...Array(days)].filter((_,i)=>wr(new Date(y,m,i+1))).length;
+  $('#cCount').innerHTML=cnt?`この月は <b>${cnt}日</b> 書きました`:'書いた日に、しるしが付きます';
+  const fu=futs();$('#cNext').disabled=y*12+m>=t.getFullYear()*12+t.getMonth()&&!fu.some(k=>k.slice(0,7)>`${y}-${pad(m+1)}`);
+  $('#cal').innerHTML=[...WD].map(w=>`<div class="w">${w}</div>`).join('')+'<div></div>'.repeat(first)+[...Array(days)].map((_,i)=>cell(new Date(y,m,i+1),t)).join('');
+}
 function renderFoot(){
   const t=today(),done=wr(t);
   let d=done?t:addD(t,-1),n=0;while(wr(d)){n++;d=addD(d,-1)}
   $('#bFootS').textContent=n?`${n}日連続`:'見える化';
   if($('#footOv').hidden)return; // 開いていない時は数え直さない
-  const tk=dk(t),keys=Object.keys(store).filter(k=>k.startsWith('e-')&&k.slice(2)<=tk&&hasFoot(store[k])).map(k=>k.slice(2)).sort();
-  let best=0,run=0,prev=null;
-  keys.forEach(k=>{const x=parse(k);run=prev&&dk(addD(prev,1))===k?run+1:1;best=Math.max(best,run);prev=x});
-  const ym=`${t.getFullYear()}-${pad(t.getMonth()+1)}`;
-  $('#sN').textContent=n;
-  $('#sBest').textContent=best;
-  $('#sMonth').textContent=keys.filter(k=>k.startsWith(ym)).length;
-  $('#sTotal').textContent=keys.length;
-  $('#sMsg').textContent=done
-    ?(n>=30?`${n}日連続。書く習慣が、もうあなたの一部です。`:n>=7?`${n}日連続！続けている自分を誇っていい。`:n>=2?`${n}日連続。今日も書けました！`:'今日の1ページ、書けました。')
-    :(n?`今日書けば ${n+1}日連続になります。`:keys.length?'今日からまた、新しい足跡を。':'最初の1ページから足跡が始まります。');
-  $('#week').innerHTML=[...Array(7)].map((_,i)=>{const x=addD(t,i-6);return`<div>${i===6?'今日':WD[x.getDay()]}<i class="${wr(x)?'on':''}"></i></div>`}).join('');
-  const y=calM.getFullYear(),m=calM.getMonth(),days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
-  $('#cTitle').textContent=`${y}年${m+1}月`;
-  const cnt=[...Array(days)].filter((_,i)=>wr(new Date(y,m,i+1))).length;
-  $('#cCount').innerHTML=`この月は <b>${cnt}</b> 日記録`;
-  const fu=futs();$('#cNext').disabled=y*12+m>=t.getFullYear()*12+t.getMonth()&&!fu.some(k=>k.slice(0,7)>`${y}-${pad(m+1)}`);$('#cNext').style.opacity=$('#cNext').disabled?.3:1;
-  $('#cal').innerHTML=[...WD].map(w=>`<div class="w">${w}</div>`).join('')+'<div></div>'.repeat(first)
-    +[...Array(days)].map((_,i)=>{const x=new Date(y,m,i+1),L=lvl(store[eid(x)]);
-      const c=[L?'l'+L:'',dk(x)===dk(t)?'td':'',dk(x)===curK?'sel':'',x>t?'fut':''].join(' ');
-      return`<button class="${c}" data-d="${dk(x)}"${x>t&&!L?' disabled':''} aria-label="${m+1}月${i+1}日${L?' 記録あり':''}">${i+1}</button>`}).join('');
+  const f=footData();renderHero(f);renderCal(f.t);
 }
-$('#cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const d=parse(b.dataset.d);close();go(d);document.querySelector('.datebar').scrollIntoView({behavior:'smooth'})}});
-$('#bFoot').onclick=()=>{show($('#footOv'));renderFoot()};
+let ri=0;
+const FT='<path class="ft" d="M0-15C5.5-15 7.6-10 7-4.500C6.600-1 5.400 1.500 5.200 4H-5.200C-5.400 1.500-6.600-1-7-4.500C-7.600-10-5.500-15 0-15Z"/><path class="ft" d="M-4.800 7H4.800C5 11.500 3.600 15 0 15S-5 11.500-4.800 7Z"/>';
+function renderHero(f){
+  const C=5,cap=C*2-(f.done?0:1),show=f.keys.slice(-cap),bef=f.keys.length-show.length,steps=f.done?show:[...show,null];
+  const rows=Math.ceil(steps.length/C),P=64.500,X0=66,yr=steps.map((k,i)=>{const y=k?k.slice(0,4):f.tk.slice(0,4),q=i?(steps[i-1]||f.tk).slice(0,4):f.tk.slice(0,4);return y===q?'':y+'年'});
+  const top=[];let H=0;for(let r=0;r<rows;r++){top.push(H+32);H+=82+(yr.slice(r*C,r*C+C).some(Boolean)?24:0)}
+  $('#sMsg').textContent=f.done?(f.keys.length>1?'今日の一歩が、道に加わりました。':'最初の一歩が、残りました。')
+    :!f.keys.length?'最初の一歩は、今日のページから。':f.n?'次の一歩は、今日のページです。':'間が空いても、道は続いています。';
+  $('#bf').hidden=!bef;$('#bf').textContent=`これより前にも、${bef}日分の足跡があります。`;
+  const wy=(r,c)=>top[r]+(c%2?5:-5);
+  let p='';for(let r=0;r<rows;r++){const a=r||bef?-2:0;p+=a?`M${X0+a*P} ${wy(r,a)}`:`M${X0-14} ${wy(r,0)}H${X0}`;for(let c=a;c<6;c++){const x=X0+c*P;p+=`C${x+P/2} ${wy(r,c)} ${x+P/2} ${wy(r,c+1)} ${x+P} ${wy(r,c+1)}`}}
+  const w=$('#way');w.style.height=H+'px';
+  w.innerHTML=`<svg class="rd0" viewBox="0 0 390 ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="rd1" d="${p}"/></svg>`+steps.map((k,i)=>{
+    const r=Math.floor(i/C),c=i%C,now=!k||k===f.tk,d=k?parse(k):f.t;
+    return`<li class="${now?'now '+(k?'on':'yet'):''}" style="left:${(X0+c*P)/3.9}%;top:${wy(r,c)}px"><button ${k?`data-d="${k}"`:'data-w="1"'} aria-label="${k?lbl(d)+'のページを開く':'今日のページを書く'}"><svg viewBox="-25 -25 50 50" aria-hidden="true">${now?'<circle r="23"/>':''}<g transform="rotate(90) translate(${now?0:c%2?3:-3} 0)">${FT}</g></svg>${now?'今日':`${d.getMonth()+1}/${d.getDate()}`}${yr[i]?`<small>${yr[i]}</small>`:''}</button></li>`}).join('');
+  const old=f.keys.filter(k=>k!==f.tk),far=old.filter(k=>!show.includes(k)),h=k=>{let h=7;for(const c of k+f.tk)h=(h*31+c.charCodeAt(0))>>>0;return(h^h>>>13)*2654435761>>>0};
+  const pool=(far.length>2?far:old).sort((a,b)=>h(a)-h(b)),a=pool[ri%(pool.length||1)]||f.tk;
+  $('#go').innerHTML=!f.done?writeBtn:`<button class="sec" data-d="${a}">${a===f.tk?'今日':ymd(parse(a),f.t)}のページを読み返す</button>`;
+  $('#tn').hidden=!!f.keys.length;nums(f,true);
+}
+function openDay(d,b){
+  close();go(d);
+  const how=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+  if(b){
+    if(b!==true)setPane(b==='goal'?'am':'pm');
+    const a=[...document.querySelectorAll('#form textarea')].filter(x=>x.dataset.key&&x.offsetParent),x=b===true?a.find(x=>!x.value.trim()):a.find(x=>parseKey(x.dataset.key)?.b===b);
+    if(x){x.focus({preventScroll:true});x.scrollIntoView({block:'center',behavior:how});return}
+  }
+  document.querySelector('.datebar').scrollIntoView({behavior:how});
+}
+$('#footOv').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-w]');if(b)b.dataset.w?openDay(today(),true):openDay(parse(b.dataset.d))});
+$('#bFoot').onclick=()=>{show($('#footOv'));ri++;renderFoot();$('#footOv .sb').scrollTop=0};
 $('#bLook').onclick=()=>{renderPast();show($('#lookOv'))};
 $('#cPrev').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderFoot()};
 $('#cNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderFoot()};
